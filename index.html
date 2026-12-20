@@ -1,341 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jiahan | Analytics Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiahan Yang portfolio</title>
+<meta name="claude:search" content="A personal homepage and portfolio on a clean white page with one saturated cobalt blue and hand-drawn crayon doodles. A short hello, then a journey that winds down the page stop by stop from university to today, each stop with a crayon drawing, a one-line lesson, two highlights and a key number, joined by handwritten notes on why each move happened; then a toolkit and a short about me. Playful and minimal, like a scrolling story or sketchbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0c33);--ink:light-dark(#1b1b2b,#eceaff);--soft:light-dark(#6b6b80,#a9a6d6);--blue:light-dark(#231ccb,#9d98ff);--tint:light-dark(#f1f0ff,#1a1750);--hl:light-dark(#ffe27a,#6a5a14);--rule:light-dark(#d9d7f0,#2a2770)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;color:var(--blue);font-weight:700;letter-spacing:-.01em}
+a{color:var(--blue);text-underline-offset:3px}
+.page{max-width:1040px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.hand{font-family:Caveat,cursive;color:var(--blue);line-height:1.15;font-weight:700}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
+.doodle path,.doodle circle,.doodle rect,.doodle ellipse{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doodle .fill{fill:var(--hl);stroke:none}
+.doodle .solid{fill:var(--blue);stroke:none}
+.sec-h{font-size:clamp(34px,5vw,54px)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 50%, #eef2f3 100%);
-            background-size: 400% 400%;
-            animation: softBreatheBG 20s ease-in-out infinite;
-            color: #2d3748;
-            margin: 0;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
+[data-page][hidden]{display:none!important}
+.nextp{display:block;width:max-content;margin:28px auto 0;font:700 26px Caveat,cursive;color:var(--blue);text-decoration:none}
+.nextp:hover{text-decoration:underline}
+#contact{min-height:50vh}
 
-        @keyframes softBreatheBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 0.5px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
-            border-radius: 24px;
-            transition: all 0.3s ease;
-        }
-
-        .squircle-static {
-            border-radius: 22%;
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
-            border: 2px solid rgba(255,255,255,0.8);
-        }
-
-        .timeline-border {
-            border-right: 2px solid rgba(255,255,255,0.4);
-        }
-        .timeline-node {
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            font-weight: 500;
-            color: #718096;
-        }
-        .timeline-node::after {
-            content: '';
-            position: absolute;
-            right: -26px;
-            top: 50%;
-            width: 14px;
-            height: 14px;
-            background: #fff;
-            border: 3px solid #e2e8f0;
-            border-radius: 50%;
-            transform: translateY(-50%);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 10;
-        }
-        .timeline-node.active-node {
-            font-weight: 700;
-            color: #553c9a;
-            font-size: 1.15rem;
-        }
-        .timeline-node.active-node::after {
-            background: #805ad5;
-            border-color: #fff;
-            width: 16px;
-            height: 16px;
-            right: -27px;
-            transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 0 20px rgba(128, 90, 213, 0.4);
-        }
-
-        .section-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: #a0aec0;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            display: inline-block;
-        }
-
-        .skill-tag {
-            font-size: 11px;
-            background: rgba(255,255,255,0.6);
-            padding: 4px 12px;
-            border-radius: 12px;
-            color: #555;
-            border: 0.5px solid rgba(255,255,255,0.9);
-            font-weight: 500;
-        }
-        
-        .footer-dock {
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 50px;
-            padding: 12px 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: relative;
-        }
-
-        .phone-popup {
-            position: absolute;
-            bottom: 80px;
-            background: white;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            display: none;
-            animation: popUp 0.3s ease;
-        }
-
-        @keyframes popUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .text-gradient-subtle {
-            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-    </style>
+#projects{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.proj .col{display:flex;flex-direction:column;gap:22px}
+.pc{position:relative;padding:26px;background:var(--bg)}
+.pc::before{content:"";position:absolute;inset:0;border:3px solid var(--blue);border-radius:18px;filter:url(#crayon);pointer-events:none}
+.pc .num-unused{display:inline-grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--blue);border-radius:50%;color:var(--blue);font-weight:700;margin-bottom:12px}
+.pc h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.pc .meta{display:inline-block;background:var(--blue);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500;margin-bottom:12px}
+.pc p{margin:0 0 10px}
+.pc .lbl{display:block;font-family:Caveat,cursive;font-size:22px;color:var(--blue);line-height:1.1}
+.pc .ph{background:var(--tint);border-radius:14px;padding:12px}
+.pc .ph svg,.pc .ph img{display:block;width:100%;height:auto;border-radius:10px}
+.pc .go{display:inline-block;margin-top:12px;font-weight:700}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="antialiased selection:bg-purple-100 selection:text-purple-900">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
 
-    <nav class="fixed top-0 w-full z-50 flex justify-center py-6">
-        <div class="glass-panel px-8 py-3 flex space-x-10 text-[13px] font-medium tracking-wide text-gray-500">
-            <a href="#" class="hover:text-purple-600 transition-colors">HOME</a>
-            <a href="#experience" class="hover:text-purple-600 transition-colors">EXPERIENCE</a>
-            <a href="#work-cases" class="hover:text-purple-600 transition-colors">WORK CASES</a>
-            <a href="#skills" class="hover:text-purple-600 transition-colors">SKILLS</a>
-            <a href="#contact" class="hover:text-purple-600 transition-colors">CONTACT</a>
-        </div>
-    </nav>
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+nav .page{display:flex;align-items:center;gap:clamp(6px,1.6vw,18px);padding-top:16px;padding-bottom:12px;flex-wrap:wrap;position:relative}
+nav .brand{padding:0;margin-right:clamp(10px,3vw,36px);color:var(--blue);font:700 clamp(19px,2vw,22px)/1 'DM Sans',system-ui,sans-serif}
+nav a{position:relative;text-decoration:none;font:500 clamp(15px,1.5vw,17px)/1 'DM Sans',system-ui,sans-serif;color:var(--blue);padding:9px 14px;z-index:0;transition:color .2s}
+nav a::before{content:"";position:absolute;inset:0;background:var(--blue);border-radius:48% 52% 46% 54%/58% 44% 56% 42%;filter:url(#crayon);transform:scale(.6);opacity:0;transition:transform .25s,opacity .25s;z-index:-1}
+nav a.brand::before{display:none}
+nav a.on{color:var(--bg)}
+nav a.on::before{opacity:1;transform:rotate(-2deg) scale(1)}
+nav a:not(.on):hover::before{opacity:.12;transform:scale(.95)}
+.navline{display:block;width:100%;height:8px;margin-top:4px}
+.navline path{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
+</style>
+<nav><div class="page"><a class="brand" href="#home">Jiahan Yang</a><a href="#journey">journey</a><a href="#toolkit">toolkit</a><a href="#projects">projects</a><a href="#about">about me</a><a href="#contact">say hi</a><svg class="navline" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true" filter="url(#crayon)"><path d="M0 4 Q 60 2 120 4.5 T 240 4 T 360 4.6 T 480 3.6 T 600 4.4 T 720 3.8 T 840 4.6 T 1000 4"/></svg></div></nav>
 
-    <section class="max-w-5xl mx-auto px-8 pt-44 pb-32 flex flex-col-reverse md:flex-row items-center gap-12">
-        <div class="flex-1 space-y-6">
-            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-800">Hi, I’m <span class="text-gradient-subtle">Jiahan</span>.</h1>
-            <div class="space-y-4 text-[15px] leading-relaxed text-gray-600 md:pr-10">
-                <p>I’m a Business Analytics student with a marketing background and hands-on industry experience, graduating soon.</p>
-                <p>This portfolio showcases selected cases demonstrating how I use data-backed insights to support marketing decisions and growth.</p>
-                <p>Feel free to explore my work, and I’d be happy to connect！</p>
-            </div>
-            <div class="flex flex-col space-y-3 text-sm font-medium text-gray-500 pt-4">
-                <a href="mailto:yangjiahan1216@gmail.com" class="flex items-center gap-3 hover:text-purple-600 transition-colors w-fit">
-                    <i class="fa-regular fa-envelope"></i> yangjiahan1216@gmail.com
-                </a>
-                <a href="https://www.linkedin.com/in/jiahan-yang/" target="_blank" class="flex items-center gap-3 hover:text-blue-600 transition-colors w-fit">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn Profile
-                </a>
-            </div>
-            <div class="pt-6">
-                <button onclick="document.getElementById('experience').scrollIntoView()" class="text-[11px] font-bold tracking-[0.2em] text-gray-400 hover:text-purple-600 transition-colors uppercase flex items-center gap-2">
-                    Explore My Portfolio <i class="fa-solid fa-arrow-down animate-bounce opacity-50"></i>
-                </button>
-            </div>
-        </div>
-        <div class="w-56 md:w-64 flex-shrink-0">
-            <img src="profile.jpg" alt="Jiahan Yang" class="squircle-static w-full h-auto object-cover bg-white/20 shadow-lg">
-        </div>
-    </section>
+<style>
+.hi{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;padding-top:24px;padding-bottom:48px}
+.hi h1{font-size:clamp(52px,9vw,104px)}
+.hi .aka{font-size:clamp(24px,3vw,32px);display:inline-block;transform:rotate(-3deg);margin:12px 0 20px}
+.hi p{margin:0;font-size:clamp(17px,1.8vw,19px);max-width:52ch}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--blue);font-weight:700;text-decoration:none}
+.pill.on{background:var(--blue);color:var(--bg)}
+.me{position:relative;margin:0;justify-self:center;width:min(100%,380px)}
+.me img{display:block;width:84%;height:auto;margin:6% auto 0;border-radius:28px;border:3px solid var(--blue);transform:rotate(2.5deg);box-shadow:10px 10px 0 var(--tint)}
+.me svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.me{padding-bottom:12%}.me figcaption{position:absolute;left:12%;bottom:0;font-size:clamp(26px,3vw,34px);transform:rotate(-8deg)}
+.cue{grid-column:1/-1;justify-self:center}
+.cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:720px){.hi{grid-template-columns:1fr;min-height:auto}.me{width:min(80%,300px)}}
+</style>
+<header class="page hi" id="home" data-page>
+ <div>
+  <h1>Hi, I'm Jiahan.</h1>
+  <div class="hand aka">(feel free to call me Hannah)</div>
+  <p>With a background in both <mark>advertising and business analytics</mark>, I bring marketing and data together to help businesses grow.</p>
+  <div class="pills"><a class="pill on" href="#journey">See my journey</a><a class="pill" href="https://www.linkedin.com/in/jiahan-yang/">LinkedIn</a></div>
+ </div>
+ <figure class="me">
+  <img src="IMG_5394.jpeg" alt="Portrait of Jiahan smiling outdoors at sunset" width="900" height="1080">
+  <svg class="doodle" viewBox="0 0 400 480" aria-hidden="true" filter="url(#crayon)">
+   <circle class="fill" cx="356" cy="40" r="26"/>
+   <path d="M30 60 l6 16 l17 2 l-13 11 l4 17 l-14 -9 l-14 9 l4 -17 l-13 -11 l17 -2 z"/>
+   <path d="M372 300 l4 10 l11 1 l-8 7 l2 11 l-9 -6 l-9 6 l2 -11 l-8 -7 l11 -1 z"/>
+   <path d="M28 500 q-30 -60 0 -120 q14 -26 40 -36"/><path d="M68 344 l-16 -2 M68 344 l-6 15"/>
+   <path d="M330 120 q12 -6 20 -18 M340 140 q16 -2 26 -10"/>
+  </svg>
+  <figcaption class="hand">that's me!</figcaption>
+ </figure>
+ <a class="nextp cue" href="#journey">next: my journey →</a>
+</header>
 
-    <section id="experience" class="max-w-5xl mx-auto px-8 py-24">
-        <div class="text-left mb-12"><span class="section-title">Experience Timeline</span></div>
-        <div class="flex flex-col md:flex-row gap-12">
-            <div class="w-full md:w-1/5 timeline-border flex flex-col items-end pr-8 space-y-12 py-6 text-right">
-                <div class="timeline-node active-node" onclick="updateTimeline(0)">Present</div>
-                <div class="timeline-node" onclick="updateTimeline(1)">2024</div>
-                <div class="timeline-node" onclick="updateTimeline(2)">2023</div>
-                <div class="timeline-node" onclick="updateTimeline(3)">2022</div>
-                <div class="timeline-node" onclick="updateTimeline(4)">2020</div>
-            </div>
-            <div class="w-full md:w-4/5"><div id="timeline-card" class="glass-panel p-10 min-h-[320px] flex flex-col justify-center"></div></div>
-        </div>
-    </section>
+<style>
+#journey{padding-top:clamp(40px,6vw,80px);position:relative}
+.j-intro{text-align:center;max-width:620px;margin:0 auto clamp(30px,5vw,60px)}
+.j-intro p{color:var(--soft);margin:10px 0 0}
+.road{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.road path{fill:none;stroke:var(--rule);stroke-width:4;stroke-dasharray:3 14;stroke-linecap:round}
+.stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,72px);align-items:center;padding:clamp(18px,3vw,36px) 0}
+.stop.flip .pic{order:2}
+.stop.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.pic .yr{font-size:clamp(40px,6vw,64px);transform:rotate(-5deg);margin:0 0 -6px 6%}
+.stop.flip .pic .yr{text-align:right;margin:0 6% -6px 0;transform:rotate(4deg)}
+.pic svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.pic .ptag{text-align:center;position:relative;z-index:1;font-size:clamp(22px,2.4vw,28px);transform:rotate(-3deg);margin-top:-14px}
+.co{font-size:clamp(30px,4vw,44px)}
+.role{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.lesson{font-size:clamp(20px,2.2vw,24px);font-weight:500;line-height:1.35;margin:0 0 12px}
+.stop ul{margin:0;padding-left:20px}
+.stop li{margin-bottom:6px}
+.big{display:inline-block;position:relative;margin:20px 22px 0 10px;padding:8px 14px}
+.big b{display:block;font-size:clamp(30px,3.4vw,40px);color:var(--blue);line-height:1}
+.big span{font-size:14px;color:var(--soft)}
+.big::before{content:"";position:absolute;inset:-4px -8px;border:3px solid var(--blue);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;opacity:.45;transform:rotate(-3deg)}
+.rc{margin-top:14px;font-size:15px}
+.rc a{margin-right:14px;font-weight:500}
+.rc .todo{color:var(--soft);text-decoration:none;font-weight:400}
+.bridge{text-align:center;font-size:clamp(22px,2.6vw,28px);padding:clamp(10px,2vw,20px) 0;max-width:30ch;margin:0 auto;position:relative;z-index:1}
+.bridge span{background:var(--bg);padding:0 10px}
+.finish{text-align:center;padding:clamp(20px,4vw,40px) 0 clamp(40px,6vw,80px);font-size:clamp(26px,3.4vw,36px)}
+@media(max-width:760px){.stop,.stop.flip{grid-template-columns:1fr}.stop.flip .pic{order:0}.pic svg{max-width:240px}.road{display:none}}
+</style>
+<section class="page" id="journey" data-page>
+ <svg class="road" id="road" aria-hidden="true"><path id="roadPath"/></svg>
+ <div class="j-intro rv">
+  <h2 class="sec-h">The journey</h2>
+ </div>
+ <div id="stops"></div>
+ <div class="finish hand rv">…and the road keeps going. Next stop? Maybe your team.</div>
+ <a class="nextp" href="#toolkit">next: toolkit →</a>
+</section>
 
-    <section id="work-cases" class="max-w-5xl mx-auto px-8 py-24">
-        <div class="text-left mb-12"><span class="section-title">Selected Work Cases</span></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-panel p-8 md:col-span-2 hover:bg-white/60 transition-all">
-                <h3 class="text-2xl font-bold text-gray-800 tracking-tight mb-8">Insta360 | Enterprise Marketing & Growth</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
-                        <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Campaigns & Social</h4>
-                        <ul class="space-y-3">
-                            <li><a href="https://www.linkedin.com/posts/insta360_insta360-horizons2024-dronedeploy-activity-7252679786601332736-WMDs" target="_blank" class="group flex items-center gap-2 text-[13px] text-gray-600 hover:text-purple-600 transition-colors"><i class="fa-brands fa-linkedin text-blue-600 opacity-70 group-hover:opacity-100"></i> Horizons 2024 Event Poster</a></li>
-                            <li><a href="https://www.linkedin.com/posts/insta360_insta360enterprise-horizons2024-dronedeploy-ugcPost-7259055059198451714-i4Ub" target="_blank" class="group flex items-center gap-2 text-[13px] text-gray-600 hover:text-purple-600 transition-colors"><i class="fa-brands fa-linkedin text-blue-600 opacity-70 group-hover:opacity-100"></i> Offline Event Promotion</a></li>
-                            <li><a href="https://www.linkedin.com/posts/insta360_insta360x5-insta360enterprise-realitycapture-activity-7328781221755346944-xwFB" target="_blank" class="group flex items-center gap-2 text-[13px] text-gray-600 hover:text-purple-600 transition-colors"><i class="fa-brands fa-linkedin text-blue-600 opacity-70 group-hover:opacity-100"></i> New Camera Launch</a></li>
-                        </ul>
-                    </div>
-                    <div class="space-y-4">
-                        <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Blog & Case Studies</h4>
-                        <ul class="space-y-3">
-                            <li><a href="https://www.insta360.com/blog/enterprise/insta360-proptech-labs-property-inspections.html" target="_blank" class="group flex items-center gap-2 text-[13px] text-gray-600 hover:text-purple-600 transition-colors"><i class="fa-solid fa-file-lines text-purple-400 opacity-70 group-hover:opacity-100"></i> PropTech Labs: Property Inspections</a></li>
-                            <li><a href="https://www.insta360.com/blog/enterprise/insta360-A-DAM-over-the-edge.html" target="_blank" class="group flex items-center gap-2 text-[13px] text-gray-600 hover:text-purple-600 transition-colors"><i class="fa-solid fa-file-lines text-purple-400 opacity-70 group-hover:opacity-100"></i> A-DAM: Over the Edge Series</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-col gap-8">
-                <div class="glass-panel p-8 flex-1 hover:bg-white/60 transition-all">
-                    <h3 class="text-xl font-bold text-gray-800 mb-4">DJI | Education</h3>
-                    <ul class="space-y-4">
-                        <li><a href="https://www.dji.com/edu-hub" target="_blank" class="group flex items-center gap-3 text-[13px] text-gray-600 hover:text-pink-600 transition-colors"><i class="fa-solid fa-globe text-pink-400 opacity-70 group-hover:opacity-100"></i> DJI Education Hub</a></li>
-                        <li><a href="https://mp.weixin.qq.com/s/93wF3smU8SU_YxJy3cYIpQ" target="_blank" class="group flex items-center gap-3 text-[13px] text-gray-600 hover:text-green-600 transition-colors"><i class="fa-brands fa-weixin text-green-500 opacity-70 group-hover:opacity-100"></i> Official WeChat Article</a></li>
-                    </ul>
-                </div>
-                <div class="glass-panel p-8 flex-1 hover:bg-white/60 transition-all">
-                    <h3 class="text-xl font-bold text-gray-800 mb-4">Xiaohongshu</h3>
-                    <a href="http://xhslink.com/o/9yANT8HfxSy" target="_blank" class="group flex items-center gap-3 bg-purple-50/50 p-3 rounded-xl border border-purple-100/50">
-                        <i class="fa-solid fa-heart text-red-400 animate-pulse"></i>
-                        <div><span class="text-[13px] font-bold text-gray-700 block">16,000+ Likes</span><span class="text-[11px] text-gray-500">View Note Sample</span></div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#toolkit{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px);border-top:1px solid var(--rule)}
+#toolkit .sec-h{margin-bottom:26px}
+.tk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.tk .big-box{grid-row:span 2;padding:28px}
+.tk .big-box h3{font-size:24px;margin-bottom:16px}
+.tgrp+.tgrp{margin-top:12px}.tgrp>span{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.cap{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.cap:first-of-type{border-top:0}
+.cap b{font-family:Caveat,cursive;font-size:32px;color:var(--blue);line-height:1}
+.cap p{margin:0;font-size:16px}
+@media(max-width:760px){.tk .big-box{grid-row:auto}.cap{grid-template-columns:1fr;gap:2px}}
+.tk>div{background:var(--tint);border-radius:22px;padding:22px}
+.tk h3{font-size:19px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--bg);border-radius:999px;padding:3px 11px;font-size:13.5px;white-space:nowrap}
+@media(max-width:760px){.tk{grid-template-columns:1fr}}
+</style>
+<section class="page" id="toolkit" data-page>
+ <h2 class="sec-h rv">Toolkit</h2>
+ <div class="tk">
+  <div class="rv big-box"><h3>What I do</h3>
+   <div class="cap"><b>Grow</b><p>Go-to-market launches, creator & affiliate marketing, paid media and user acquisition</p></div>
+   <div class="cap"><b>Operate</b><p>Product operations, campaign execution, cross-team project management</p></div>
+   <div class="cap"><b>Analyze</b><p>A/B testing, funnel and content analysis, research that turns into decisions</p></div>
+  </div>
+  <div class="rv"><h3>Tools</h3><div class="tgrp"><span>Data</span><div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Tableau</span></div></div><div class="tgrp"><span>Work & design</span><div class="tags"><span class="tag">HubSpot</span><span class="tag">Lark</span><span class="tag">Canva</span><span class="tag">Figma</span><span class="tag">AI workflows</span></div></div></div>
+  <div class="rv"><h3>Languages</h3><div class="tags"><span class="tag">English · fluent</span><span class="tag">Mandarin · native</span></div></div>
+ </div>
+ <a class="nextp" href="#projects">next: projects →</a>
+</section>
 
-    <section id="skills" class="max-w-5xl mx-auto px-8 py-24">
-        <div class="mb-12 text-left"><span class="section-title">Skills & Analysis Process</span></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="glass-panel p-7 flex flex-col justify-center">
-                <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-database text-blue-400/80"></i> Data Preparation & Analysis</h4>
-                <p class="text-sm text-gray-500 mb-4">Handling raw data integrity and exploratory analysis.</p>
-                <div class="flex flex-wrap gap-2"><span class="skill-tag">SQL</span><span class="skill-tag">Excel</span><span class="skill-tag">Python (Pandas, NumPy, Matplotlib, Seaborn)</span></div>
-            </div>
-            <div class="glass-panel p-7 flex flex-col justify-center">
-                <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-purple-400/80"></i> Marketing Tools</h4>
-                <p class="text-sm text-gray-500 mb-4">Expertise in growth and creative platforms.</p>
-                <div class="flex flex-wrap gap-2"><span class="skill-tag">GA4</span><span class="skill-tag">HubSpot</span><span class="skill-tag">Figma</span><span class="skill-tag">Canva</span><span class="skill-tag">Capcut</span></div>
-            </div>
-            <div class="glass-panel p-7 flex flex-col justify-center">
-                <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-vial text-pink-400/80"></i> Experimentation</h4>
-                <p class="text-sm text-gray-500 mb-4">Validating hypotheses through rigorous testing.</p>
-                <div class="flex flex-wrap gap-2"><span class="skill-tag">A/B Testing</span><span class="skill-tag">Hypothesis Testing</span><span class="skill-tag">Marketing Attribution</span></div>
-            </div>
-            <div class="glass-panel p-7 flex flex-col justify-center">
-                <h4 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-chart-pie text-orange-400/80"></i> Visualization & Storytelling</h4>
-                <p class="text-sm text-gray-500 mb-4">Communicating insights to stakeholders.</p>
-                <div class="flex flex-wrap gap-2"><span class="skill-tag">Tableau</span><span class="skill-tag">Power BI</span></div>
-            </div>
-        </div>
-    </section>
+<style>
+#about{background:var(--tint);}
+.ab-sub{font-size:clamp(22px,2.4vw,28px);margin:6px 0 26px;transform:rotate(-1.5deg);display:inline-block}
+.comics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.comic{background:var(--bg);border-radius:22px;padding:20px}
+.comic svg{width:100%;height:auto;display:block;margin-bottom:10px}
+.comic h3{font-size:19px;margin-bottom:4px}
+.comic p{margin:0;font-size:15px;line-height:1.55}
+.comic b{color:var(--blue)}
+.comic .muted{color:var(--soft);font-size:13px}
+@media(max-width:900px){.comics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.comics{grid-template-columns:1fr}}
+#about{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ab .lead{font-size:clamp(20px,2.4vw,26px);line-height:1.45;margin:18px 0 0}
+.facts{display:grid;gap:14px}
+.fact{background:var(--bg);border-radius:22px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.fact svg{width:64px;height:64px}
+.fact h3{font-size:21px;margin-bottom:4px}
+.fact p{margin:0}
+.fact b{color:var(--blue)}
+@media(max-width:760px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="page" id="projects" data-page>
+ <h2 class="sec-h rv">Projects</h2>
+ <p class="ab-sub hand rv">a few things I got to build and run</p>
+ <div class="proj">
+  <article class="pc rv"><h3>Creator enablement</h3><div class="meta">TikTok · 2026 · Creators</div>
+   <p><b class="lbl">The idea</b>Help creators make branded videos that actually perform.</p>
+   <p><b class="lbl">What I did</b>Analyzed 5,000+ branded videos and turned the findings into creator education.</p>
+   <div class="ph"><img src="Screenshot_2026-12-19_at_9.29.57PM.png" alt="TikTok Creator Academy home page: a platform empowering creators to start and grow on TikTok" loading="lazy"></div></article>
+  <article class="pc rv"><h3>Advertiser solutions</h3><div class="meta">TikTok · 2026 · Pitch decks</div>
+   <p><b class="lbl">The idea</b>Every brand comes with different priorities, so the pitch should start from theirs.</p>
+   <p><b class="lbl">What I did</b>Built pitch decks that turn a brand's priorities into clear creator solutions.</p>
+   <div class="ph"><img src="Screenshot_2026-12-19_at_8.31.26PM.png" alt="Cover of a TikTok creator pitch deck" loading="lazy"></div></article>
+  <article class="pc rv"><h3>Creator & affiliate partnerships</h3><div class="meta">Insta360 · 2024–2025 · Creators</div>
+   <p><b class="lbl">The idea</b>Pay creators for results, not follower counts.</p>
+   <p><b class="lbl">What I did</b>Ran creator deals and commission-based affiliates, and scaled the partners that actually drove sales.</p>
+   <a class="ph" href="https://www.youtube.com/watch?v=3X8k7FL5-no" style="display:block"><img src="Screenshot_2026-12-19_at_9.24.47PM.png" alt="Insta360 Affiliate Program page: 5% average commission, 30-day validity, 59+ countries and regions" loading="lazy"></a>
+   <a class="go" href="https://www.youtube.com/watch?v=3X8k7FL5-no">Watch a creator video ↗</a> <a class="go" href="https://www.youtube.com/watch?v=YoY07tvwaic" style="margin-left:14px">And another ↗</a></article>
+  <article class="pc rv"><h3>Software partner launch</h3><div class="meta">Insta360 · 2024 · Partnerships</div>
+   <p><b class="lbl">The idea</b>Pros don't buy a camera, they buy a workflow. Launch the X4 inside the tools they already use.</p>
+   <p><b class="lbl">What I did</b>Co-launched X4 support with leading reality capture platforms like OpenSpace, FARO, Cupix and DroneDeploy, which also earned the product credibility with pros.</p>
+   <a class="ph" href="https://www.insta360.com/blog/enterprise/insta360-x4-now-supported-on-more-platforms.html" style="display:block"><img src="1797742897015_image.png" alt="Insta360 X4 launch visual with partner logos: Cupix, OpenSpace, DroneDeploy and FARO" loading="lazy"></a>
+   <a class="go" href="https://www.insta360.com/blog/enterprise/insta360-x4-now-supported-on-more-platforms.html">Read the launch post ↗</a></article>
+  <article class="pc rv"><h3>Industry media partnerships</h3><div class="meta">Insta360 · 2024–2025 · Vertical media</div>
+   <p><b class="lbl">The idea</b>Reach professionals through the industry channels they already trust.</p>
+   <p><b class="lbl">What I did</b>Partnered with vertical media like AEC TechTV to show the X4 at work in construction.</p>
+   <a class="ph" href="https://www.youtube.com/watch?v=Mt-rir3gDE8" style="display:block"><img src="1797742295768_image.png" alt="Insta360 X4 next to a laptop comparing a 3D building model with 360 site footage" loading="lazy"></a>
+   <a class="go" href="https://www.youtube.com/watch?v=Mt-rir3gDE8">Watch the video ↗</a> <a class="go" href="https://aec-business.com/how-to-use-the-insta360-x4-camera-in-construction/" style="margin-left:14px">Read the article ↗</a></article>
+  <article class="pc rv"><h3>Events</h3><div class="meta">Insta360 · 2024–2025 · Events</div>
+   <p><b class="lbl">The idea</b>Get the product in front of more of the right people, at our own booths and beyond.</p>
+   <p><b class="lbl">What I did</b>Ran U.S. trade shows end to end, from booth to lead follow-up, and explored new event options.</p>
+   <a class="ph" href="https://www.linkedin.com/posts/insta360_insta360enterprise-horizons2024-dronedeploy-ugcPost-7259055059198451714-i4Ub" style="display:block"><img src="1797741427829_image.png" alt="A robot dog carrying an Insta360 camera at DroneDeploy Horizons 2024" loading="lazy"></a><a class="go" href="https://www.linkedin.com/posts/insta360_insta360enterprise-horizons2024-dronedeploy-ugcPost-7259055059198451714-i4Ub">See an event post ↗</a></article>
+ </div>
+ <a class="nextp" href="#about">next: about me →</a>
+</section>
+<section id="about" data-page><div class="page">
+ <h2 class="sec-h rv">About me</h2>
+ <p class="ab-sub hand rv">a few things you won't find on my resume</p>
+ <div class="comics">
+  <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><rect x="30" y="18" width="80" height="104" rx="6"/><path d="M50 12 V26 M90 12 V26"/><path d="M44 48 l6 6 l12 -12 M44 76 l6 6 l12 -12 M44 104 l6 6 l12 -12"/><path d="M72 50 H98 M72 78 H98 M72 106 H92"/><circle cx="150" cy="56" r="16"/><path d="M150 72 V110 M150 86 L128 70 M150 86 L170 100 M150 110 L138 132 M150 110 L162 132"/><path d="M128 70 l-6 -6"/><circle class="fill" cx="178" cy="22" r="10"/></svg><h3>A planner at heart</h3><p>A "J" in MBTI terms. I love making a plan before I start.</p></div>
+  <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><rect x="70" y="10" width="60" height="120" rx="12"/><path d="M92 54 L114 68 L92 82 Z"/><path d="M40 40 c-6 -10 -20 -6 -18 6 c2 10 18 20 18 20 c0 0 16 -10 18 -20 c2 -12 -12 -16 -18 -6 z"/><path d="M150 50 l5 12 l13 1 l-10 9 l3 13 l-11 -7 l-11 7 l3 -13 l-10 -9 l13 -1 z"/><path d="M30 100 h24 M30 112 h16"/></svg><h3>A minimalist creator</h3><p>Shared my minimalist life online: <b>47.9k</b> likes and saves.<br><span class="muted">On pause since 2023</span></p></div>
+  <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><path d="M10 126 L62 60 L86 86 L118 44 L190 126 Z"/><path d="M104 62 l14 -18 l12 16"/><path d="M40 34 q0 -16 18 -16 q6 -12 22 -10 q14 -2 18 10 q16 0 16 14 q0 10 -12 10 h-50 q-12 0 -12 -8 z"/><path d="M120 26 q0 -12 14 -12 q6 -10 18 -8 q12 0 14 10 q12 0 12 10 q0 8 -10 8 h-38 q-10 0 -10 -8 z"/><circle class="fill" cx="176" cy="66" r="12"/></svg><h3>From Yunnan, China</h3><p>The name means "south of the clouds." And it's just as pretty as its name.</p></div>
+  <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><ellipse cx="100" cy="120" rx="44" ry="10"/><path d="M60 120 q40 10 80 0"/><path d="M100 118 L100 50"/><path d="M100 46 q-12 -10 0 -20 q12 -10 0 -20"/><path d="M110 40 q10 -8 2 -18"/><circle class="fill" cx="100" cy="48" r="4"/><rect x="146" y="60" width="34" height="50" rx="4"/><path d="M152 74 h22 M152 86 h16"/></svg><h3>Incense lover</h3><p>All-time favorite: a matcha incense I found in Hong Kong.</p></div>
+ </div>
+ <a class="nextp" href="#contact">next: say hi →</a>
+</div></section>
 
-    <footer id="contact" class="py-24 flex flex-col items-center">
-        <div class="footer-dock flex gap-12 items-center mb-8">
-            <div id="phone-display" class="phone-popup">+1 206-483-8965</div>
-            <a href="mailto:yangjiahan1216@gmail.com" class="text-xl text-gray-600 hover:text-purple-600 transition-all"><i class="fa-regular fa-envelope"></i></a>
-            <a href="https://www.linkedin.com/in/jiahan-yang/" target="_blank" class="text-xl text-gray-600 hover:text-blue-600 transition-all"><i class="fa-brands fa-linkedin"></i></a>
-            <button onclick="togglePhone()" class="text-xl text-gray-600 hover:text-green-500 outline-none"><i class="fa-solid fa-phone"></i></button>
-        </div>
-        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">THANKS FOR TAKING TIME TO VISIT MY PORTFOLIO.</p>
-    </footer>
+<style>
+#contact{text-align:center;padding-top:clamp(48px,7vw,96px);padding-bottom:24px}
+#contact .pills{justify-content:center}
+.foot{color:var(--soft);font-size:14px;text-align:center;padding:30px 0 40px}
+</style>
+<section class="page" id="contact" data-page>
+ <h2 class="sec-h rv">Say hi</h2>
+ <p class="rv">yangjiahan1216@gmail.com · Based in San Jose, CA · Open to relocate</p>
+ <div class="pills rv"><a class="pill on" href="mailto:yangjiahan1216@gmail.com">Email me</a><a class="pill" href="https://www.linkedin.com/in/jiahan-yang/">LinkedIn</a></div>
+</section>
+<p class="foot">Thanks for walking the road with me.</p>
 
-    <script>
-        function togglePhone() {
-            const popup = document.getElementById('phone-display');
-            popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
-            if (popup.style.display === 'block') setTimeout(() => { popup.style.display = 'none'; }, 4000);
-        }
+<script>
+{
+const D={
+ cap:`<path d="M30 110 L150 60 L270 110 L150 160 Z"/><path d="M80 130 V185 C110 210 190 210 220 185 V130"/><path d="M270 110 V170"/><circle class="solid" cx="270" cy="176" r="8"/><path d="M60 225 H240" stroke-dasharray="2 10"/><circle class="fill" cx="230" cy="36" r="20"/>`,
+ drone:`<rect x="110" y="110" width="80" height="44" rx="12"/><path d="M110 120 L60 90 M190 120 L240 90 M110 146 L60 176 M190 146 L240 176"/><ellipse cx="60" cy="86" rx="36" ry="7"/><ellipse cx="240" cy="86" rx="36" ry="7"/><ellipse cx="60" cy="180" rx="36" ry="7"/><ellipse cx="240" cy="180" rx="36" ry="7"/><circle cx="150" cy="166" r="12"/><path d="M40 228 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0"/><circle class="fill" cx="56" cy="30" r="18"/>`,
+ growth:`<rect x="100" y="30" width="110" height="190" rx="18"/><path d="M140 100 L176 124 L140 148 Z"/><path d="M130 196 H180"/><path d="M30 200 L70 170 L100 180"/><path d="M220 120 L250 90 L280 60 M280 60 l-16 2 M280 60 l-2 16"/><circle class="fill" cx="56" cy="56" r="18"/><path d="M230 180 h40 M230 200 h28"/>`,
+ cam360:`<rect x="120" y="70" width="60" height="140" rx="22"/><circle cx="150" cy="100" r="20"/><circle cx="150" cy="100" r="8"/><path d="M150 210 V250 M130 250 H170"/><ellipse cx="150" cy="110" rx="110" ry="40" stroke-dasharray="4 10"/><path d="M226 186 l10 -16 l10 16 z M246 196 l14 -24 l14 24 z"/><circle class="fill" cx="60" cy="40" r="18"/>`,
+ needle:`<path d="M150 20 V40 M120 60 Q150 40 180 60 Q150 74 120 60 Z"/><path d="M140 66 L128 230 M160 66 L172 230 M134 150 H166"/><path d="M40 230 H260"/><rect x="200" y="160" width="60" height="70" rx="4"/><path d="M208 176 H252 M208 192 H252 M208 208 H240"/><text x="20" y="200" style="font:700 34px Caveat,cursive;fill:var(--blue);stroke:none">Seattle</text><circle class="fill" cx="240" cy="50" r="18"/>`,
+ creators:`<rect x="110" y="40" width="96" height="180" rx="18"/><circle cx="158" cy="104" r="20"/><path d="M128 160 c8 -24 52 -24 60 0"/><path d="M60 70 l6 14 l15 2 l-11 10 l3 15 l-13 -8 l-13 8 l3 -15 l-11 -10 l15 -2 z"/><path d="M230 140 h60 v34 h-60 z M240 156 h40"/><path d="M250 90 c-6 -10 -20 -6 -18 6 c2 10 18 20 18 20 c0 0 16 -10 18 -20 c2 -12 -12 -16 -18 -6 z"/><path d="M60 196 h40 M60 210 h28"/>`
+};
+const J=[
+ {yr:"2020",pic:"cap",co:"Shenzhen University",role:"BA in Advertising · 2020–2024",
+  lesson:"Learning why people pay attention, and how to get messages across.",
+  did:["Psychology, sociology and classic ad cases","Integrated campaign planning"],big:null,tag:"★ Outstanding Graduate",rc:[],
+  next:"I wanted to see how a real global brand does it…"},
+ {yr:"2022",pic:"drone",co:"DJI",role:"Marketing Intern, B2B & B2C · Jun–Oct 2022",
+  lesson:"My first touch of real-world marketing.",
+  did:["Supported offline event planning and execution","Ran EDM campaigns and managed leads in HubSpot"],big:null,
+  rc:[["The product I supported","https://www.dji.com/products/steam"]],
+  next:"…then I got curious about growth at internet speed."},
+ {yr:"2023",pic:"growth",co:"Kuaishou",role:"Growth Marketing Intern, User Acquisition · Jun–Sep 2023",
+  lesson:"Growth is a loop: test, measure, scale what wins.",
+  did:["Turned trending topics into ad creatives, A/B tested them and scaled the winners","Optimized landing flows to cut funnel drop-off"],big:["−37%","new-user CPA"],big2:["+22%","user growth"],rc:[["The product I supported","https://h5.kwaiying.com/officialWebsite"]],
+  next:"After graduation, I wanted the bigger picture, in overseas markets."},
+ {yr:"2024",pic:"cam360",co:"Insta360",role:"Marketing Specialist, B2B · Jul 2024–Jun 2025",
+  lesson:"Owning a full launch, end to end.",
+  did:["Led the U.S. GTM launch of the Insta360 X4 across website, partner marketing, paid media, SEO, organic social, influencer marketing and events"],big:["+12%","MQLs on the same budget"],
+  rc:[["The product I supported","https://www.insta360.com/enterprise"]],
+  next:"I realized good marketing runs on business logic and data, so…"},
+ {yr:"2025",pic:"needle",co:"University of Washington",role:"MS in Business Analytics, Foster School of Business · 2025–2026",
+  lesson:"Adding analytics to my toolkit.",
+  did:["Business strategy and real-world case studies","SQL, Python and Tableau for analysis and storytelling","Machine learning and AI basics"],big:null,rc:[],
+  next:"Now, bringing marketing and data together."},
+ {yr:"Now",pic:"creators",co:"TikTok",role:"Creator Experience & Product Operations Intern, PGC creators in the US & Mexico · since Sep 2026",
+  lesson:"Analysis drives everyday ops, enablement and strategy.",
+  did:["Monetization product operations","Creator experience and enablement","Advertiser solutions and vertical research"],big:["2.3% → 41%","US campaign slot utilization"],rc:[["The product I supported","https://ads.tiktok.com/creative/findpartner"]]}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("stops").innerHTML=J.map((j,i)=>`<article class="stop${i%2?" flip":""}">
+ <div class="pic rv"><div class="hand yr">${e(j.yr)}</div><svg class="doodle" viewBox="0 0 300 260" aria-hidden="true" filter="url(#crayon)">${D[j.pic]}</svg>${j.tag?`<div class="hand ptag"><span style="background:var(--bg);padding:0 8px">${e(j.tag)}</span></div>`:""}</div>
+ <div class="rv">
+  <h3 class="co">${e(j.co)}</h3><div class="role">${e(j.role)}</div>
+  <p class="lesson">${e(j.lesson)}</p>
+  <ul>${j.did.map(d=>`<li>${e(d)}</li>`).join("")}</ul>
+  
+  ${j.rc.length?`<div class="rc">${j.rc.map(r=>r[1]?`<a href="${e(r[1])}">${e(r[0])} ↗</a>`:`<a class="todo">${e(r[0])} (link to add)</a>`).join("")}</div>`:""}
+ </div></article>${j.next?`<div class="bridge hand rv"><span>${e(j.next)}</span></div>`:""}`).join("");
+const sec=document.getElementById("journey"),road=document.getElementById("road"),rp=document.getElementById("roadPath");
+const drawRoad=()=>{const pics=[...sec.querySelectorAll(".pic svg")];if(!pics.length)return;const sb=sec.getBoundingClientRect();road.setAttribute("viewBox",`0 0 ${sb.width} ${sb.height}`);road.setAttribute("width",sb.width);road.setAttribute("height",sb.height);
+ const pts=pics.map(p=>{const b=p.getBoundingClientRect();return [b.left-sb.left+b.width/2,b.top-sb.top+b.height/2]});
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],my=(y0+y1)/2;d+=` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`}rp.setAttribute("d",d)};
+const ro=new ResizeObserver(drawRoad);ro.observe(sec);addEventListener("load",drawRoad);
+const pages=[...document.querySelectorAll("[data-page]")],links=[...document.querySelectorAll("nav a:not(.brand)")];
+const route=()=>{const id=(location.hash||"#home").slice(1);const pg=pages.find(p=>p.id===id)||pages[0];pages.forEach(p=>p.hidden=p!==pg);links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+pg.id));scrollTo(0,0);requestAnimationFrame(drawRoad)};
+addEventListener("hashchange",route);route();
+{const pr=document.querySelector(".proj");if(pr){const cards=[...pr.querySelectorAll(":scope > .pc")];const mq=matchMedia("(max-width:760px)");
+const lay=()=>{pr.innerHTML="";if(mq.matches){cards.forEach(c=>pr.appendChild(c));return}const c1=document.createElement("div"),c2=document.createElement("div");c1.className=c2.className="col";cards.forEach((c,i)=>(i%2?c2:c1).appendChild(c));pr.append(c1,c2)};
+lay();mq.addEventListener("change",lay)}}
 
-        const experienceData = [
-            {
-                role: "Master of Science in Business Analytics", company: "University of Washington", location: "Seattle, WA", period: "Expected June 2026",
-                desc: "<ul class='list-disc pl-5 space-y-2 text-[14px] text-gray-600'><li><b>Relevant Coursework:</b> Data Analysis (SQL, Python), Pricing & Customer Analytics, digital marketing.</li><li><b>Capstone Project:</b> Multi-touch attribution framework for Paylocity to improve marketing ROI.</li></ul>"
-            },
-            {
-                role: "Marketing Specialist & Graduation", company: "2024 Highlights", location: "Shenzhen", period: "2024",
-                desc: `<div class="space-y-8">
-                        <div>
-                            <div class="flex justify-between items-baseline mb-2"><h4 class="font-bold text-gray-800 text-lg">Insta360</h4><span class="text-[11px] bg-gray-50 text-gray-500 px-2 py-1 rounded-full">July 2024 – June 2025</span></div>
-                            <p class="text-xs text-purple-600 mb-2 font-semibold">Marketing Specialist, B2B</p>
-                            <ul class='list-disc pl-5 space-y-1 text-[13px] text-gray-600'>
-                                <li>Led integrated marketing strategy for a new camera launch, contributing 11% of Q4 sales.</li>
-                                <li>Optimized channel allocation, improving MQL volume by 12% under a fixed budget.</li>
-                                <li>Pivoted KOL strategy to short-form videos; top content surpassed 1,000 likes within a week.</li>
-                                <li>Analyzed 1,000+ user feedback entries, driving a 35% increase in followers.</li>
-                            </ul>
-                        </div>
-                        <div class="border-t border-gray-100 pt-6">
-                            <div class="flex justify-between items-baseline mb-2"><h4 class="font-bold text-gray-800 text-lg">Shenzhen University</h4><span class="text-[11px] bg-gray-100 text-gray-600 px-2 py-1 rounded-full">June 2024</span></div>
-                            <ul class='list-disc pl-5 space-y-1 text-[13px] text-gray-600'><li><b>Honors:</b> Outstanding Graduate (Top 5%).</li></ul>
-                        </div>
-                       </div>`
-            },
-            {
-                role: "Growth & Affiliate Internships", company: "2023 Experience", location: "Beijing/Shenzhen", period: "2023",
-                desc: `<div class="space-y-6">
-                        <div><h4 class="font-bold text-gray-800 text-lg">Kuaishou Technology</h4><p class="text-xs text-purple-600 mb-2 font-semibold">Growth Marketing Intern</p><ul class='list-disc pl-5 text-[13px] text-gray-600'><li>A/B tested creative assets to drive 20,000+ DAU growth.</li><li> Conducted attribution analysis to reduce DSP acquisition costs by 37% and re-engagement by 28%.</li></ul></div>
-                        <div class="border-t border-gray-100 pt-4"><h4 class="font-bold text-gray-800 text-lg">BlueFocus Digital</h4><p class="text-xs text-purple-600 mb-2 font-semibold">Affiliate Marketing Intern</p><ul class='list-disc pl-5 text-[13px] text-gray-600'><li>Managed affiliate campaigns for pet brands, improving ROl from1.0 to 2.3.</li></ul></div>
-                       </div>`
-            },
-            {
-                role: "Marketing Intern", company: "DJI", location: "Shenzhen", period: "2022",
-                desc: "<ul class='list-disc pl-5 text-[14px] text-gray-600'><li>Managed paid media on Google/Baidu, generating 10,000+ marketing qualified leads.</li><li> Improved email open rates by 75% and CTR by 54% through A/B testing on HubSpot.</li><li>  Supported end-to-end lead generation for events, increasing on-site capture by 20%.</li></ul>"
-            },
-            {
-                role: "Undergraduate Study Begins", company: "Shenzhen University", location: "Shenzhen", period: "2020",
-                desc: "<p class='text-[14px] text-gray-600'>Started BA in Advertising, building a foundation in consumer insights.</p>"
-            }
-        ];
-
-        function updateTimeline(index) {
-            document.querySelectorAll('.timeline-node').forEach((node, i) => node.classList.toggle('active-node', i === index));
-            const card = document.getElementById('timeline-card');
-            card.style.opacity = '0';
-            setTimeout(() => {
-                const d = experienceData[index];
-                if (index === 1 || index === 2) {
-                    card.innerHTML = d.desc;
-                } else {
-                    card.innerHTML = `
-                    <div class="flex justify-between items-start mb-4 pb-4 border-b border-gray-100">
-                        <div><h3 class="text-xl font-bold text-gray-800">${d.company}</h3><p class="text-purple-600 font-semibold text-[13px] mt-1">${d.role}</p></div>
-                        <div class="text-right"><span class="text-[11px] font-bold text-gray-400 uppercase block mb-1">${d.location}</span><span class="text-[11px] bg-purple-50 text-purple-600 px-2 py-1 rounded-full">${d.period}</span></div>
-                    </div><div class="leading-relaxed">${d.desc}</div>`;
-                }
-                card.style.opacity = '1';
-            }, 300);
-        }
-        document.addEventListener('DOMContentLoaded', () => updateTimeline(0));
-    </script>
+const els=[...document.querySelectorAll(".rv")];
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add("in"));
+}
+</script>
 </body>
 </html>
