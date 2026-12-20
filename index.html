@@ -47,8 +47,8 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 @media(max-width:760px){.proj{grid-template-columns:1fr}}
 
 #resume{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(32px,5vw,64px)}
-.rs{position:relative;margin:6px 0 24px;padding:14px;background:var(--tint);border-radius:22px}
-.rs object{display:block;width:100%;height:min(1100px,130vw);border:0;border-radius:12px;background:#fff}
+.rs{display:block;max-width:820px;margin:24px auto 24px;padding:clamp(10px,2vw,22px);background:var(--tint);border-radius:22px}
+.rs img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(35,28,203,.12)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -256,8 +256,7 @@ nav a:not(.on):hover::before{opacity:.12;transform:scale(.95)}
 </style>
 <section class="page" id="resume" data-page>
  <h2 class="sec-h rv">Resume</h2>
- <p class="ab-sub hand rv">the one-page version</p>
- <div class="rs rv"><object data="Jiahan_Yang_Resume.pdf" type="application/pdf"><p>Your browser can't show the PDF here. <a href="Jiahan_Yang_Resume.pdf">Open it instead ↗</a></p></object></div>
+ <a class="rs rv" href="Jiahan_Yang_Resume.pdf" target="_blank" rel="noopener"><img src="Jiahan_Yang_Resume.png" alt="Jiahan Yang resume" loading="lazy"></a>
  <div class="pills rv" style="justify-content:center"><a class="pill on" href="Jiahan_Yang_Resume.pdf" download>Download PDF</a><a class="pill" href="Jiahan_Yang_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a></div>
  <a class="nextp" href="#contact">next: say hi →</a>
 </section>
