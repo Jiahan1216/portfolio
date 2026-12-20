@@ -45,6 +45,10 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 .pc .ph svg,.pc .ph img{display:block;width:100%;height:auto;border-radius:10px}
 .pc .go{display:inline-block;margin:12px 20px 0 0;font-weight:700}
 @media(max-width:760px){.proj{grid-template-columns:1fr}}
+
+#resume{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(32px,5vw,64px)}
+.rs{position:relative;margin:6px 0 24px;padding:14px;background:var(--tint);border-radius:22px}
+.rs object{display:block;width:100%;height:min(1100px,130vw);border:0;border-radius:12px;background:#fff}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -64,7 +68,7 @@ nav a:not(.on):hover::before{opacity:.12;transform:scale(.95)}
 .navline{display:block;width:100%;height:8px;margin-top:4px}
 .navline path{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
 </style>
-<nav><div class="page"><a class="brand" href="#home">Jiahan Yang</a><a href="#journey">journey</a><a href="#toolkit">toolkit</a><a href="#projects">projects</a><a href="#about">about me</a><a href="#contact">say hi</a><svg class="navline" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true" filter="url(#crayon)"><path d="M0 4 Q 60 2 120 4.5 T 240 4 T 360 4.6 T 480 3.6 T 600 4.4 T 720 3.8 T 840 4.6 T 1000 4"/></svg></div></nav>
+<nav><div class="page"><a class="brand" href="#home">Jiahan Yang</a><a href="#journey">journey</a><a href="#toolkit">toolkit</a><a href="#projects">projects</a><a href="#about">about me</a><a href="#resume">resume</a><a href="#contact">say hi</a><svg class="navline" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true" filter="url(#crayon)"><path d="M0 4 Q 60 2 120 4.5 T 240 4 T 360 4.6 T 480 3.6 T 600 4.4 T 720 3.8 T 840 4.6 T 1000 4"/></svg></div></nav>
 
 <style>
 .hi{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;padding-top:24px;padding-bottom:48px}
@@ -242,7 +246,7 @@ nav a:not(.on):hover::before{opacity:.12;transform:scale(.95)}
   <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><path d="M10 126 L62 60 L86 86 L118 44 L190 126 Z"/><path d="M104 62 l14 -18 l12 16"/><path d="M40 34 q0 -16 18 -16 q6 -12 22 -10 q14 -2 18 10 q16 0 16 14 q0 10 -12 10 h-50 q-12 0 -12 -8 z"/><path d="M120 26 q0 -12 14 -12 q6 -10 18 -8 q12 0 14 10 q12 0 12 10 q0 8 -10 8 h-38 q-10 0 -10 -8 z"/><circle class="fill" cx="176" cy="66" r="12"/></svg><h3>From Yunnan, China</h3><p>The name means "south of the clouds." And it's just as pretty as its name.</p></div>
   <div class="comic rv"><svg class="doodle" viewBox="0 0 200 140" aria-hidden="true" filter="url(#crayon)"><ellipse cx="100" cy="120" rx="44" ry="10"/><path d="M60 120 q40 10 80 0"/><path d="M100 118 L100 50"/><path d="M100 46 q-12 -10 0 -20 q12 -10 0 -20"/><path d="M110 40 q10 -8 2 -18"/><circle class="fill" cx="100" cy="48" r="4"/><rect x="146" y="60" width="34" height="50" rx="4"/><path d="M152 74 h22 M152 86 h16"/></svg><h3>Incense lover</h3><p>All-time favorite: a matcha incense I found in Hong Kong.</p></div>
  </div>
- <a class="nextp" href="#contact">next: say hi →</a>
+ <a class="nextp" href="#resume">next: resume →</a>
 </div></section>
 
 <style>
@@ -250,6 +254,13 @@ nav a:not(.on):hover::before{opacity:.12;transform:scale(.95)}
 #contact .pills{justify-content:center}
 .foot{color:var(--soft);font-size:14px;text-align:center;padding:30px 0 40px}
 </style>
+<section class="page" id="resume" data-page>
+ <h2 class="sec-h rv">Resume</h2>
+ <p class="ab-sub hand rv">the one-page version</p>
+ <div class="rs rv"><object data="Jiahan_Yang_Resume.pdf" type="application/pdf"><p>Your browser can't show the PDF here. <a href="Jiahan_Yang_Resume.pdf">Open it instead ↗</a></p></object></div>
+ <div class="pills rv" style="justify-content:center"><a class="pill on" href="Jiahan_Yang_Resume.pdf" download>Download PDF</a><a class="pill" href="Jiahan_Yang_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a></div>
+ <a class="nextp" href="#contact">next: say hi →</a>
+</section>
 <section class="page" id="contact" data-page>
  <h2 class="sec-h rv">Say hi</h2>
  <p class="rv">yangjiahan1216@gmail.com · Based in San Jose, CA · Open to relocate</p>
